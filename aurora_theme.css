@@ -541,9 +541,11 @@ input:focus, textarea:focus {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ===========================================================
-   15.  FONT: changes the all of the text style that is cool
-   =========================================================== */
+/* ==========================================================
+   FONTS
+   Note: @import lines must be at the very TOP of the file
+   (right under the /** @name ... */ comment, before any rules)
+   ========================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
 
 :root {
@@ -558,7 +560,8 @@ body, [class*="markup_"] {
   letter-spacing: 0.1px;
   -webkit-font-smoothing: antialiased;
 }
-
-/* ==============================================================
-    Update: It will come soon its ok If you cant wait BE PACIENT!
-   ============================================================== */
+/* a touch more polish */
+body, [class*="markup_"] {
+  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+}
