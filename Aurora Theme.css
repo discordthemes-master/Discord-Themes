@@ -1,0 +1,561 @@
+/* ==========================================================
+   ✦ DARK PURPLE ANIMATED THEME v2 ✦
+   Paste into Vencord → Themes → Edit QuickCSS (replace all)
+   ========================================================== */
+
+/* ---------- 0. Animatable angle (for spinning gradient borders) ---------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ==========================================================
+   1. SETTINGS - edit these
+   ========================================================== */
+:root {
+  /* palette */
+  --p-bg-0: rgba(6, 2, 14, 0.82);     /* server list */
+  --p-bg-1: rgba(11, 6, 24, 0.70);    /* channel list / members */
+  --p-bg-2: rgba(16, 9, 32, 0.55);    /* chat */
+  --p-bg-3: rgba(26, 15, 52, 0.88);   /* raised: inputs, popouts */
+  --p-bg-4: rgba(40, 24, 80, 0.92);   /* hover / selected */
+  --p-solid: #120a22;                 /* solid fallback */
+  --p-text: #f1ecff;
+  --p-text-muted: #a597d1;
+  --p-accent: #a45cff;
+  --p-accent-2: #d36bff;
+  --p-accent-hover: #8d3df5;
+  --p-accent-rgb: 164, 92, 255;       /* same as --p-accent, no # */
+  --p-radius: 12px;
+
+  /* motion */
+  --rainbow-speed: 14s;               /* bigger = slower rainbow */
+  --aurora-speed: 40s;                /* background drift */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* background */
+  --bg-dim: 0.35;                     /* 0 = bright aurora, 1 = black */
+  --bg-media: none;                   /* e.g. url("https://.../bg.webp") */
+
+  --rainbow: linear-gradient(90deg,
+    #ff3b6b, #ff9a3b, #ffe53b, #4dff7c, #3bd5ff, #7c5cff, #ff3bd4, #ff3b6b);
+  --rainbow-conic: conic-gradient(from var(--angle),
+    #ff3b6b, #ff9a3b, #ffe53b, #4dff7c, #3bd5ff, #7c5cff, #ff3bd4, #ff3b6b);
+}
+
+/* ==========================================================
+   2. PALETTE → DISCORD VARIABLES
+   ========================================================== */
+.theme-dark, .theme-darker, .theme-midnight {
+  --background-base-lowest: var(--p-bg-0);
+  --background-base-lower: var(--p-bg-1);
+  --background-base-low: var(--p-bg-2);
+  --background-surface-high: var(--p-bg-3);
+  --background-surface-higher: var(--p-bg-4);
+  --chat-background-default: transparent;
+  --text-default: var(--p-text);
+  --text-muted: var(--p-text-muted);
+
+  --background-primary: var(--p-bg-2);
+  --background-secondary: var(--p-bg-1);
+  --background-secondary-alt: var(--p-bg-1);
+  --background-tertiary: var(--p-bg-0);
+  --background-floating: var(--p-bg-3);
+  --background-modifier-hover: rgba(var(--p-accent-rgb), 0.09);
+  --background-modifier-selected: rgba(var(--p-accent-rgb), 0.18);
+  --background-modifier-active: rgba(var(--p-accent-rgb), 0.24);
+  --channeltextarea-background: var(--p-bg-3);
+  --input-background: var(--p-bg-3);
+  --header-primary: var(--p-text);
+  --header-secondary: var(--p-text-muted);
+  --text-normal: var(--p-text);
+  --interactive-normal: var(--p-text-muted);
+  --interactive-hover: #fff;
+  --interactive-active: #fff;
+
+  --brand-500: var(--p-accent);
+  --brand-560: var(--p-accent-hover);
+  --brand-600: var(--p-accent-hover);
+  --brand-experiment: var(--p-accent);
+  --brand-experiment-560: var(--p-accent-hover);
+  --text-link: #cfa8ff;
+  --focus-primary: var(--p-accent);
+}
+
+/* ==========================================================
+   3. ANIMATED AURORA + STARFIELD BACKGROUND
+   ========================================================== */
+html { background: #05020b !important; }
+body, #app-mount { background: transparent !important; }
+
+/* aurora blobs (or your own image/GIF via --bg-media) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    var(--bg-media) center / cover no-repeat,
+    radial-gradient(40% 35% at 20% 25%, rgba(140, 60, 255, 0.55), transparent 70%),
+    radial-gradient(35% 40% at 80% 20%, rgba(255, 60, 200, 0.28), transparent 70%),
+    radial-gradient(45% 40% at 70% 85%, rgba(60, 90, 255, 0.35), transparent 70%),
+    radial-gradient(35% 35% at 15% 85%, rgba(190, 70, 255, 0.35), transparent 70%);
+  animation: aurora-drift var(--aurora-speed) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* stars + dim overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, #e8d6ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 38%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 58% 82%, #d9c2ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 73% 24%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 86% 62%, #e8d6ff, transparent 60%),
+    radial-gradient(1px 1px at 93% 12%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 6% 52%, #d9c2ff, transparent 60%),
+    rgba(5, 2, 11, var(--bg-dim));
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.12) rotate(3deg); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.05) rotate(-3deg); }
+}
+@keyframes twinkle {
+  from { background-position: 0 0; filter: brightness(0.9); }
+  to   { background-position: 0 0; filter: brightness(1.25); }
+}
+
+/* let the background show through Discord's wrappers */
+[class*="app_"], [class*="bg_"], [class*="layers_"], [class*="baseLayer"],
+[class*="chatContent"], [class*="chat_"], [class*="content_"][class*="page"],
+[class*="sidebar_"], [class*="guilds_"], [class*="sidebarList"],
+[class*="membersWrap"], [class*="members_"], [class*="privateChannels"],
+[class*="container_"][class*="members"] {
+  background: transparent !important;
+}
+[class*="sidebar_"] { background: var(--p-bg-1) !important; backdrop-filter: blur(14px) saturate(140%); }
+[class*="guilds_"], [class*="wrapper_"][class*="guilds"] { background: var(--p-bg-0) !important; backdrop-filter: blur(14px); }
+[class*="membersWrap"] { background: var(--p-bg-1) !important; backdrop-filter: blur(14px); }
+[class*="chat_"] > [class*="content_"] { background: var(--p-bg-2) !important; backdrop-filter: blur(6px); }
+
+/* ==========================================================
+   4. SLOW RAINBOW MENTIONS
+   ========================================================== */
+[class*="message_"][class*="mentioned_"] {
+  position: relative;
+  background-color: rgba(var(--p-accent-rgb), 0.08) !important;
+  border-radius: var(--p-radius);
+  animation: mention-enter 0.8s var(--ease-smooth);
+}
+
+/* rainbow wash sliding across the message */
+[class*="message_"][class*="mentioned_"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--rainbow);
+  background-size: 300% 100%;
+  opacity: 0.11;
+  pointer-events: none;
+  animation: rainbow-slide var(--rainbow-speed) linear infinite;
+}
+
+/* rainbow glowing bar on the left */
+[class*="message_"][class*="mentioned_"]::before {
+  background: var(--rainbow) !important;
+  background-size: 100% 400% !important;
+  width: 4px !important;
+  border-radius: 4px;
+  box-shadow: 0 0 16px rgba(var(--p-accent-rgb), 0.9);
+  animation: rainbow-vertical var(--rainbow-speed) linear infinite;
+}
+
+/* soft sweeping highlight, plays every few seconds */
+[class*="message_"][class*="mentioned_"] [class*="contents_"] {
+  position: relative;
+}
+
+@keyframes rainbow-slide    { from { background-position: 0% 0; } to { background-position: 300% 0; } }
+@keyframes rainbow-vertical { from { background-position: 0 0; }  to { background-position: 0 400%; } }
+@keyframes mention-enter {
+  0%   { transform: translateX(-14px) scale(0.99); opacity: 0.2; box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0.8); }
+  60%  { box-shadow: 0 0 0 14px rgba(var(--p-accent-rgb), 0); }
+  100% { transform: none; opacity: 1; box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0); }
+}
+
+/* inline @mention pills */
+.mention, [class*="mention_"][class*="wrapper"] {
+  background: var(--rainbow) !important;
+  background-size: 300% 100% !important;
+  animation: rainbow-slide calc(var(--rainbow-speed) * 0.7) linear infinite;
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+  padding: 0 5px;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+.mention:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(var(--p-accent-rgb), 0.75);
+}
+
+/* ==========================================================
+   5. PROFILE HOVER: slide forward + white line left behind
+   ========================================================== */
+[class*="membersWrap"] [class*="member_"],
+[class*="privateChannels"] [class*="channel_"],
+[class*="panels_"] [class*="avatarWrapper"] {
+  position: relative;
+  transition: transform 0.28s var(--ease-spring), background 0.2s ease;
+}
+
+[class*="membersWrap"] [class*="member_"]::before,
+[class*="privateChannels"] [class*="channel_"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 12px 1px rgba(255, 255, 255, 0.95);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: height 0.3s var(--ease-smooth), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+[class*="membersWrap"] [class*="member_"]:hover,
+[class*="privateChannels"] [class*="channel_"]:hover {
+  transform: translateX(8px);
+  background: linear-gradient(90deg, rgba(var(--p-accent-rgb), 0.22), rgba(var(--p-accent-rgb), 0.04)) !important;
+}
+[class*="membersWrap"] [class*="member_"]:hover::before,
+[class*="privateChannels"] [class*="channel_"]:hover::before {
+  height: 72%;
+  opacity: 1;
+}
+
+/* avatars: pop + glow */
+[class*="avatar_"] img, [class*="avatar_"] svg {
+  transition: transform 0.28s var(--ease-spring), filter 0.25s ease;
+}
+[class*="membersWrap"] [class*="member_"]:hover [class*="avatar_"] img,
+[class*="message_"] [class*="avatar_"]:hover img {
+  transform: scale(1.12) rotate(-4deg);
+  filter: drop-shadow(0 0 9px rgba(var(--p-accent-rgb), 0.95));
+}
+
+/* your own avatar in the user panel: slow spinning rainbow ring */
+[class*="panels_"] [class*="avatarWrapper"]::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--rainbow-conic);
+  animation: spin-angle 8s linear infinite;
+  opacity: 0.85;
+  z-index: 0;
+}
+[class*="panels_"] [class*="avatarWrapper"] > * { position: relative; z-index: 1; }
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+/* usernames: rainbow shimmer on hover */
+[class*="username_"]:hover {
+  background: var(--rainbow);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: rainbow-slide 5s linear infinite;
+}
+
+/* ==========================================================
+   6. SERVER LIST
+   ========================================================== */
+[class*="listItem"] [class*="wrapper_"] {
+  transition: transform 0.3s var(--ease-spring);
+}
+[class*="listItem"]:hover [class*="wrapper_"] {
+  transform: translateX(4px) scale(1.1);
+}
+[class*="listItem"] [class*="icon_"],
+[class*="listItem"] [class*="circleIconButton"] {
+  transition: border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+[class*="listItem"]:hover [class*="icon_"],
+[class*="listItem"]:hover [class*="circleIconButton"] {
+  box-shadow: 0 0 18px rgba(var(--p-accent-rgb), 0.8);
+  filter: brightness(1.15);
+}
+/* selected-server pill glows */
+[class*="item_"][class*="selected"], [class*="pill_"] span {
+  box-shadow: 0 0 12px rgba(var(--p-accent-rgb), 0.9);
+}
+
+/* ==========================================================
+   7. CHANNELS
+   ========================================================== */
+[class*="containerDefault"] [class*="link_"] {
+  transition: transform 0.22s var(--ease-smooth), background 0.2s ease;
+  border-radius: 8px;
+}
+[class*="containerDefault"] [class*="link_"]:hover { transform: translateX(5px); }
+[class*="containerDefault"] [class*="selected_"] {
+  background: linear-gradient(90deg, rgba(var(--p-accent-rgb), 0.28), transparent) !important;
+  box-shadow: inset 3px 0 0 var(--p-accent), 0 0 20px rgba(var(--p-accent-rgb), 0.22);
+}
+/* category arrows rotate smoothly */
+[class*="mainContent_"] [class*="icon_"] { transition: transform 0.25s ease; }
+
+/* ==========================================================
+   8. MESSAGES
+   ========================================================== */
+[class*="messageListItem"] { animation: msg-in 0.35s var(--ease-smooth) both; }
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); filter: blur(2px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+[class*="messageListItem"] [class*="message_"] {
+  transition: background 0.2s ease;
+  border-radius: 8px;
+}
+[class*="messageListItem"] [class*="message_"]:hover {
+  background: rgba(var(--p-accent-rgb), 0.06);
+}
+
+/* images / video */
+[class*="imageWrapper"], [class*="mediaAttachmentsContainer"] img {
+  border-radius: var(--p-radius);
+  transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease;
+}
+[class*="imageWrapper"]:hover {
+  transform: scale(1.025);
+  box-shadow: 0 10px 34px rgba(var(--p-accent-rgb), 0.4);
+}
+
+/* embeds */
+[class*="embedWrapper"] {
+  border-radius: var(--p-radius);
+  background: var(--p-bg-3) !important;
+  border-color: rgba(var(--p-accent-rgb), 0.35) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+[class*="embedWrapper"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--p-accent-rgb), 0.25);
+}
+
+/* code blocks */
+[class*="markup_"] pre code {
+  background: rgba(8, 3, 18, 0.8) !important;
+  border: 1px solid rgba(var(--p-accent-rgb), 0.3) !important;
+  border-radius: 10px;
+}
+
+/* reactions */
+[class*="reaction_"] {
+  border-radius: 10px;
+  transition: transform 0.22s var(--ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+[class*="reaction_"]:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 6px 16px rgba(var(--p-accent-rgb), 0.4);
+}
+[class*="reactionMe"] { box-shadow: inset 0 0 0 1px var(--p-accent); background: rgba(var(--p-accent-rgb), 0.2) !important; }
+
+/* emoji */
+img.emoji { transition: transform 0.22s var(--ease-spring); }
+img.emoji:hover { transform: scale(1.45) rotate(7deg); }
+
+/* links: growing underline */
+[class*="markup_"] a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+[class*="markup_"] a:hover { background-size: 100% 1px; color: #fff; }
+
+/* spoilers, blockquote */
+[class*="blockquoteDivider"] { background: linear-gradient(var(--p-accent), var(--p-accent-2)) !important; border-radius: 4px; }
+
+/* new-messages divider */
+[class*="isUnread"] [class*="divider_"], [class*="divider_"][class*="unread"] {
+  border-color: var(--p-accent-2) !important;
+}
+
+/* ==========================================================
+   9. CHAT BOX - spinning rainbow border on focus
+   ========================================================== */
+[class*="channelTextArea"] {
+  position: relative;
+  border-radius: 14px;
+  transition: box-shadow 0.35s ease;
+}
+[class*="channelTextArea"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--rainbow-conic);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  animation: spin-angle 9s linear infinite;
+}
+[class*="channelTextArea"]:focus-within::before { opacity: 1; }
+[class*="channelTextArea"]:focus-within {
+  box-shadow: 0 0 28px rgba(var(--p-accent-rgb), 0.35);
+}
+
+/* ==========================================================
+   10. POPUPS, MENUS, MODALS, TOOLTIPS
+   ========================================================== */
+[class*="menu_"][role="menu"], [class*="contextMenu"] {
+  animation: pop-in 0.2s var(--ease-spring);
+  background: var(--p-bg-3) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.35);
+  border-radius: var(--p-radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(var(--p-accent-rgb), 0.18);
+}
+[class*="item_"][role="menuitem"] { border-radius: 6px; transition: background 0.15s ease, transform 0.15s ease; }
+[class*="item_"][role="menuitem"]:hover { transform: translateX(3px); }
+
+[class*="tooltip_"] {
+  animation: pop-in 0.16s ease-out;
+  background: var(--p-bg-4) !important;
+  border: 1px solid rgba(var(--p-accent-rgb), 0.3);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+[class*="tooltipPointer"] { border-top-color: var(--p-bg-4) !important; }
+
+[class*="focusLock"] [class*="root_"] {
+  animation: modal-in 0.3s var(--ease-smooth);
+  background: var(--p-bg-3) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(var(--p-accent-rgb), 0.2);
+}
+[class*="backdrop_"] { backdrop-filter: blur(4px); }
+
+[class*="userPopout"], [class*="userProfileOuter"] {
+  animation: pop-in 0.25s var(--ease-spring);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.4);
+  box-shadow: 0 0 36px rgba(var(--p-accent-rgb), 0.28);
+}
+
+@keyframes pop-in   { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: none; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================
+   11. BADGES, STATUS, UNREAD
+   ========================================================== */
+[class*="numberBadge"], [class*="lowerBadge"] {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0.7); }
+  50%      { transform: scale(1.12); box-shadow: 0 0 0 7px rgba(var(--p-accent-rgb), 0); }
+}
+
+[class*="unreadMentionsBar"], [class*="newMessagesBar"] {
+  background: var(--rainbow) !important;
+  background-size: 300% 100% !important;
+  animation: rainbow-slide var(--rainbow-speed) linear infinite;
+}
+
+/* online status dots breathe */
+rect[fill="#23a55a"], rect[fill="rgb(35, 165, 90)"] {
+  filter: drop-shadow(0 0 3px #23a55a);
+}
+
+/* typing indicator glow */
+[class*="typing_"] { text-shadow: 0 0 10px rgba(var(--p-accent-rgb), 0.7); }
+
+/* ==========================================================
+   12. BUTTONS, INPUTS, TOGGLES
+   ========================================================== */
+button[class*="colorBrand"], button[class*="lookFilled"][class*="colorBrand"] {
+  background: linear-gradient(135deg, var(--p-accent), var(--p-accent-2)) !important;
+  border-radius: 10px;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease;
+}
+button[class*="colorBrand"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--p-accent-rgb), 0.55);
+  filter: brightness(1.1);
+}
+button[class*="colorBrand"]:active { transform: translateY(0) scale(0.96); }
+
+input[type="text"], input[type="search"], textarea,
+[class*="inputDefault"], [class*="searchBar"] {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(var(--p-accent-rgb), 0.5), 0 0 18px rgba(var(--p-accent-rgb), 0.25);
+}
+
+/* toggle switches */
+[class*="control_"][class*="checked"] { background-color: var(--p-accent) !important; }
+
+/* ==========================================================
+   13. SCROLLBARS, SELECTION, TITLES
+   ========================================================== */
+::selection { background: rgba(var(--p-accent-rgb), 0.55); color: #fff; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--p-accent), var(--p-accent-2));
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  opacity: 0.6;
+}
+::-webkit-scrollbar-thumb:hover { background-clip: border-box; border: 0; }
+
+/* channel header title */
+[class*="titleWrapper"] [class*="title_"], [class*="title_"] [class*="titleWrapper"] h1 {
+  background: linear-gradient(90deg, #fff, #d6b3ff, #fff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-slide 10s linear infinite;
+}
+
+/* top bar bottom line glows */
+[class*="chat_"] > [class*="title_"], [class*="upperContainer"] {
+  border-bottom: 1px solid rgba(var(--p-accent-rgb), 0.25) !important;
+  box-shadow: 0 4px 24px rgba(var(--p-accent-rgb), 0.12);
+}
+
+/* ==========================================================
+   14. ACCESSIBILITY - stops ALL motion if your OS asks for it
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
