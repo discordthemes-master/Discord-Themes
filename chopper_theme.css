@@ -528,41 +528,33 @@ input:focus, textarea:focus {
 
 /* ==========================================================
    15. MENTION HIGHLIGHT: GOLD WHEN SOMEONE MENTIONS YOU
-   Normal messages keep the existing Chopper theme colors.
    ========================================================== */
 [class*="message_"][class*="mentioned_"] {
-  position: relative;
+  position: relative !important;
   overflow: visible !important;
   background-color: rgba(212, 175, 55, 0.16) !important;
-  box-shadow: inset 3px 0 0 #d4af37, 0 0 18px rgba(212, 175, 55, 0.12);
+  box-shadow: inset 3px 0 0 #d4af37, 0 0 18px rgba(212, 175, 55, 0.12) !important;
 }
 
-[class*="message_"][class*="mentioned_"]::after {
-  background: linear-gradient(
-    90deg,
-    rgba(212, 175, 55, 0.18),
-    rgba(255, 223, 128, 0.08),
-    rgba(212, 175, 55, 0.18)
-  ) !important;
-  opacity: 0.55 !important;
+[class*="message_"][class*="mentioned_"] [class*="contents_"],
+[class*="message_"][class*="mentioned_"] [class*="header_"] {
+  position: relative !important;
+  overflow: visible !important;
 }
 
-[class*="message_"][class*="mentioned_"]::before {
-  background: linear-gradient(180deg, #fff0b3, #d4af37, #a87916) !important;
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.75) !important;
-}
-
-/* Chopper Hat on Mentioned Messages */
-[class*="message_"][class*="mentioned_"] [class*="contents_"]::after {
-  content: "";
-  position: absolute;
-  top: -18px;
-  left: 16px;
-  width: 46px;
-  height: 46px;
-  background-image: url("https://files.catbox.moe/mhgv2z.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  pointer-events: none;
-  z-index: 15;
+/* Chopper Hat sitting above the sender's avatar on mentioned messages */
+[class*="message_"][class*="mentioned_"] [class*="avatar_"]::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: -22px !important;
+  left: -4px !important;
+  width: 48px !important;
+  height: 48px !important;
+  background-image: url("https://files.catbox.moe/mhgv2z.png") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  pointer-events: none !important;
+  z-index: 99 !important;
 }
