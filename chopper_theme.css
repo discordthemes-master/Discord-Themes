@@ -525,3 +525,28 @@ input:focus, textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* ==========================================================
+   15. MENTION HIGHLIGHT: GOLD WHEN SOMEONE MENTIONS YOU
+   Normal messages keep the existing Chopper theme colors.
+   ========================================================== */
+[class*="message_"][class*="mentioned_"] {
+  background-color: rgba(212, 175, 55, 0.16) !important;
+  box-shadow: inset 3px 0 0 #d4af37, 0 0 18px rgba(212, 175, 55, 0.12);
+}
+
+[class*="message_"][class*="mentioned_"]::after {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.18),
+    rgba(255, 223, 128, 0.08),
+    rgba(212, 175, 55, 0.18)
+  ) !important;
+  opacity: 0.55 !important;
+}
+
+[class*="message_"][class*="mentioned_"]::before {
+  background: linear-gradient(180deg, #fff0b3, #d4af37, #a87916) !important;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.75) !important;
+}
