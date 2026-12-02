@@ -1,0 +1,527 @@
+/* ==========================================================
+   🌸 TONY TONY CHOPPER THEME 🌸
+   Hat pink · nose blue · fur brown · Drum Island sakura
+   ========================================================== */
+
+/* cute rounded font (optional - delete this line to use Discord's font) */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap");
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ==========================================================
+   1. SETTINGS - edit these
+   ========================================================== */
+:root {
+  /* cocoa-plum backgrounds */
+  --p-bg-0: rgba(22, 10, 18, 0.88);
+  --p-bg-1: rgba(34, 18, 28, 0.74);
+  --p-bg-2: rgba(46, 25, 38, 0.55);
+  --p-bg-3: rgba(64, 35, 54, 0.92);
+  --p-bg-4: rgba(94, 52, 78, 0.94);
+  --p-text: #fff3f8;
+  --p-text-muted: #d9aac2;
+
+  /* hat pink + nose blue + fur brown */
+  --p-accent: #ff6fa8;
+  --p-accent-2: #ff9ec7;
+  --p-accent-hover: #f0528f;
+  --p-accent-rgb: 255, 111, 168;
+  --p-blue: #4cc3ff;
+  --p-blue-rgb: 76, 195, 255;
+  --p-fur: #b5774a;
+  --p-radius: 14px;
+
+  /* motion */
+  --candy-speed: 14s;        /* cotton-candy shimmer (bigger = slower) */
+  --petal-speed: 26s;        /* sakura fall (bigger = slower) */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* background */
+  --bg-dim: 0.30;
+  --bg-media: none;          /* your own image: url("https://.../chopper.webp") */
+
+  --candy: linear-gradient(90deg,
+    #ff6fa8, #ffffff, #4cc3ff, #ffffff, #ff9ec7, #ff6fa8);
+  --candy-conic: conic-gradient(from var(--angle),
+    #ff6fa8, #ffffff, #4cc3ff, #ffffff, #ff9ec7, #ff6fa8);
+
+  --font-primary: "Baloo 2", "gg sans", "Noto Sans", sans-serif;
+  --font-display: "Baloo 2", "gg sans", "Noto Sans", sans-serif;
+}
+
+/* ==========================================================
+   2. PALETTE → DISCORD VARIABLES
+   ========================================================== */
+.theme-dark, .theme-darker, .theme-midnight {
+  --background-base-lowest: var(--p-bg-0);
+  --background-base-lower: var(--p-bg-1);
+  --background-base-low: var(--p-bg-2);
+  --background-surface-high: var(--p-bg-3);
+  --background-surface-higher: var(--p-bg-4);
+  --chat-background-default: transparent;
+  --text-default: var(--p-text);
+  --text-muted: var(--p-text-muted);
+
+  --background-primary: var(--p-bg-2);
+  --background-secondary: var(--p-bg-1);
+  --background-secondary-alt: var(--p-bg-1);
+  --background-tertiary: var(--p-bg-0);
+  --background-floating: var(--p-bg-3);
+  --background-modifier-hover: rgba(var(--p-accent-rgb), 0.10);
+  --background-modifier-selected: rgba(var(--p-accent-rgb), 0.20);
+  --background-modifier-active: rgba(var(--p-accent-rgb), 0.26);
+  --channeltextarea-background: var(--p-bg-3);
+  --input-background: var(--p-bg-3);
+  --header-primary: var(--p-text);
+  --header-secondary: var(--p-text-muted);
+  --text-normal: var(--p-text);
+  --interactive-normal: var(--p-text-muted);
+  --interactive-hover: #fff;
+  --interactive-active: #fff;
+
+  --brand-500: var(--p-accent);
+  --brand-560: var(--p-accent-hover);
+  --brand-600: var(--p-accent-hover);
+  --brand-experiment: var(--p-accent);
+  --brand-experiment-560: var(--p-accent-hover);
+  --text-link: var(--p-blue);
+  --focus-primary: var(--p-accent);
+}
+
+/* ==========================================================
+   3. BACKGROUND: warm glow + falling sakura petals
+   ========================================================== */
+html { background: #160a12 !important; }
+body, #app-mount { background: transparent !important; }
+
+/* soft pink / blue glow (or your own image via --bg-media) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    var(--bg-media) center / cover no-repeat,
+    radial-gradient(42% 38% at 18% 22%, rgba(255, 111, 168, 0.40), transparent 70%),
+    radial-gradient(38% 40% at 85% 80%, rgba(76, 195, 255, 0.28), transparent 70%),
+    radial-gradient(35% 35% at 80% 15%, rgba(181, 119, 74, 0.30), transparent 70%),
+    linear-gradient(160deg, #2a1423, #160a12);
+  animation: glow-drift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* dim overlay + tiny snow sparkles */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 30% 70%, #ffe3ef, transparent 60%),
+    radial-gradient(1.5px 1.5px at 52% 35%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 68% 85%, #ffe3ef, transparent 60%),
+    radial-gradient(1.5px 1.5px at 82% 28%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 94% 60%, #ffe3ef, transparent 60%),
+    rgba(18, 8, 14, var(--bg-dim));
+  animation: sparkle 5s ease-in-out infinite alternate;
+}
+
+/* sakura petals: two tiled layers falling at different speeds */
+#app-mount::before,
+#app-mount::after {
+  content: "";
+  position: fixed;
+  left: -400px;
+  top: -400px;
+  width: calc(100% + 400px);
+  height: calc(100% + 400px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+  will-change: transform;
+}
+#app-mount::before {
+  background:
+    radial-gradient(ellipse 7px 4px at 40px 60px,  #ffb3d1, transparent 70%),
+    radial-gradient(ellipse 5px 3px at 210px 150px, #ff8fbf, transparent 70%),
+    radial-gradient(ellipse 8px 5px at 320px 40px, #ffd1e3, transparent 70%),
+    radial-gradient(ellipse 6px 4px at 120px 300px, #ffa6c9, transparent 70%),
+    radial-gradient(ellipse 5px 3px at 360px 330px, #ffc2dc, transparent 70%);
+  background-size: 400px 400px;
+  animation: petals-fall var(--petal-speed) linear infinite;
+}
+#app-mount::after {
+  background:
+    radial-gradient(ellipse 4px 2.5px at 90px 120px, #ffd1e3, transparent 70%),
+    radial-gradient(ellipse 4px 2.5px at 250px 260px, #ffb3d1, transparent 70%),
+    radial-gradient(ellipse 3px 2px at 330px 90px, #fff, transparent 70%),
+    radial-gradient(ellipse 3px 2px at 20px 340px, #ffe3ef, transparent 70%);
+  background-size: 300px 300px;
+  opacity: 0.55;
+  animation: petals-fall-slow calc(var(--petal-speed) * 1.6) linear infinite;
+}
+
+@keyframes glow-drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+  100% { transform: translate3d(3%, 3%, 0) scale(1.1); }
+}
+@keyframes sparkle { from { filter: brightness(0.9); } to { filter: brightness(1.25); } }
+@keyframes petals-fall      { to { transform: translate3d(400px, 400px, 0); } }
+@keyframes petals-fall-slow { to { transform: translate3d(300px, 300px, 0); } }
+
+/* keep the UI above the petals but let the background show through */
+[class*="app_"], [class*="bg_"], [class*="layers_"], [class*="baseLayer"],
+[class*="chatContent"], [class*="content_"][class*="page"],
+[class*="guilds_"], [class*="sidebarList"], [class*="privateChannels"] {
+  background: transparent !important;
+}
+[class*="sidebar_"] { background: var(--p-bg-1) !important; backdrop-filter: blur(14px) saturate(140%); }
+[class*="guilds_"], [class*="wrapper_"][class*="guilds"] { background: var(--p-bg-0) !important; backdrop-filter: blur(14px); }
+[class*="membersWrap"] { background: var(--p-bg-1) !important; backdrop-filter: blur(14px); }
+[class*="chat_"] > [class*="content_"] { background: var(--p-bg-2) !important; backdrop-filter: blur(6px); }
+
+/* ==========================================================
+   4. MENTIONS: cotton-candy shimmer
+   ========================================================== */
+[class*="message_"][class*="mentioned_"] {
+  position: relative;
+  background-color: rgba(var(--p-accent-rgb), 0.10) !important;
+  border-radius: var(--p-radius);
+  animation: chopper-pop 0.8s var(--ease-spring);
+}
+[class*="message_"][class*="mentioned_"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--candy);
+  background-size: 300% 100%;
+  opacity: 0.13;
+  pointer-events: none;
+  animation: candy-slide var(--candy-speed) linear infinite;
+}
+[class*="message_"][class*="mentioned_"]::before {
+  background: var(--candy) !important;
+  background-size: 100% 400% !important;
+  width: 4px !important;
+  border-radius: 4px;
+  box-shadow: 0 0 16px rgba(var(--p-accent-rgb), 0.9);
+  animation: candy-vertical var(--candy-speed) linear infinite;
+}
+
+@keyframes candy-slide    { from { background-position: 0% 0; } to { background-position: 300% 0; } }
+@keyframes candy-vertical { from { background-position: 0 0; }  to { background-position: 0 400%; } }
+
+/* Chopper "hop" when a mention arrives */
+@keyframes chopper-pop {
+  0%   { transform: translateY(14px) scale(0.97); opacity: 0.2; box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0.8); }
+  50%  { transform: translateY(-6px) scale(1.01); }
+  70%  { box-shadow: 0 0 0 14px rgba(var(--p-accent-rgb), 0); }
+  100% { transform: none; opacity: 1; box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0); }
+}
+
+/* @mention pills */
+.mention, [class*="mention_"][class*="wrapper"] {
+  background: linear-gradient(90deg, #ff6fa8, #ff9ec7, #4cc3ff, #ff9ec7, #ff6fa8) !important;
+  background-size: 300% 100% !important;
+  animation: candy-slide calc(var(--candy-speed) * 0.7) linear infinite;
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(60, 10, 35, 0.8);
+  border-radius: 999px;
+  padding: 0 7px;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+.mention:hover {
+  transform: translateY(-2px) scale(1.06) rotate(-1.5deg);
+  box-shadow: 0 6px 18px rgba(var(--p-accent-rgb), 0.75);
+}
+
+/* ==========================================================
+   5. PROFILE HOVER: slide forward + white line behind
+   ========================================================== */
+[class*="membersWrap"] [class*="member_"],
+[class*="privateChannels"] [class*="channel_"],
+[class*="panels_"] [class*="avatarWrapper"] {
+  position: relative;
+  transition: transform 0.28s var(--ease-spring), background 0.2s ease;
+}
+[class*="membersWrap"] [class*="member_"]::before,
+[class*="privateChannels"] [class*="channel_"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 12px 1px rgba(255, 255, 255, 0.95);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: height 0.3s var(--ease-smooth), opacity 0.2s ease;
+  pointer-events: none;
+}
+[class*="membersWrap"] [class*="member_"]:hover,
+[class*="privateChannels"] [class*="channel_"]:hover {
+  transform: translateX(8px);
+  background: linear-gradient(90deg, rgba(var(--p-accent-rgb), 0.26), rgba(var(--p-accent-rgb), 0.04)) !important;
+}
+[class*="membersWrap"] [class*="member_"]:hover::before,
+[class*="privateChannels"] [class*="channel_"]:hover::before {
+  height: 72%;
+  opacity: 1;
+}
+
+/* avatars wiggle like an excited Chopper */
+[class*="avatar_"] img, [class*="avatar_"] svg {
+  transition: transform 0.28s var(--ease-spring), filter 0.25s ease;
+}
+[class*="membersWrap"] [class*="member_"]:hover [class*="avatar_"] img,
+[class*="message_"] [class*="avatar_"]:hover img {
+  animation: wiggle 0.5s ease-in-out;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 9px rgba(var(--p-accent-rgb), 0.95));
+}
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -8deg; }
+  50% { rotate: 7deg; }
+  75% { rotate: -4deg; }
+}
+
+/* your avatar: slow spinning candy ring */
+[class*="panels_"] [class*="avatarWrapper"]::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--candy-conic);
+  animation: spin-angle 8s linear infinite;
+  opacity: 0.9;
+  z-index: 0;
+}
+[class*="panels_"] [class*="avatarWrapper"] > * { position: relative; z-index: 1; }
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+/* usernames shimmer pink→blue on hover */
+[class*="username_"]:hover {
+  background: var(--candy);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: candy-slide 5s linear infinite;
+}
+
+/* ==========================================================
+   6. SERVER LIST
+   ========================================================== */
+[class*="listItem"] [class*="wrapper_"] { transition: transform 0.3s var(--ease-spring); }
+[class*="listItem"]:hover [class*="wrapper_"] { transform: translateX(4px) scale(1.1); }
+[class*="listItem"] [class*="icon_"], [class*="listItem"] [class*="circleIconButton"] {
+  transition: border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+[class*="listItem"]:hover [class*="icon_"], [class*="listItem"]:hover [class*="circleIconButton"] {
+  box-shadow: 0 0 18px rgba(var(--p-accent-rgb), 0.85);
+  filter: brightness(1.12);
+}
+[class*="pill_"] span { background: #fff !important; box-shadow: 0 0 12px rgba(255, 255, 255, 0.9); }
+
+/* ==========================================================
+   7. CHANNELS
+   ========================================================== */
+[class*="containerDefault"] [class*="link_"] {
+  transition: transform 0.22s var(--ease-smooth), background 0.2s ease;
+  border-radius: 10px;
+}
+[class*="containerDefault"] [class*="link_"]:hover { transform: translateX(5px); }
+[class*="containerDefault"] [class*="selected_"] {
+  background: linear-gradient(90deg, rgba(var(--p-accent-rgb), 0.32), transparent) !important;
+  box-shadow: inset 3px 0 0 var(--p-accent), 0 0 20px rgba(var(--p-accent-rgb), 0.22);
+}
+
+/* ==========================================================
+   8. MESSAGES
+   ========================================================== */
+[class*="messageListItem"] { animation: msg-in 0.4s var(--ease-spring) both; }
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+[class*="messageListItem"] [class*="message_"] { transition: background 0.2s ease; border-radius: 10px; }
+[class*="messageListItem"] [class*="message_"]:hover { background: rgba(var(--p-accent-rgb), 0.07); }
+
+[class*="imageWrapper"], [class*="mediaAttachmentsContainer"] img {
+  border-radius: var(--p-radius);
+  transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease;
+}
+[class*="imageWrapper"]:hover { transform: scale(1.025); box-shadow: 0 10px 34px rgba(var(--p-accent-rgb), 0.4); }
+
+[class*="embedWrapper"] {
+  border-radius: var(--p-radius);
+  background: var(--p-bg-3) !important;
+  border-color: rgba(var(--p-accent-rgb), 0.4) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+[class*="embedWrapper"]:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(var(--p-accent-rgb), 0.28); }
+
+[class*="markup_"] pre code {
+  background: rgba(20, 8, 15, 0.85) !important;
+  border: 1px solid rgba(var(--p-accent-rgb), 0.35) !important;
+  border-radius: 12px;
+}
+
+[class*="reaction_"] {
+  border-radius: 999px;
+  transition: transform 0.22s var(--ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+[class*="reaction_"]:hover { transform: translateY(-3px) scale(1.1); box-shadow: 0 6px 16px rgba(var(--p-accent-rgb), 0.45); }
+[class*="reactionMe"] { box-shadow: inset 0 0 0 1px var(--p-accent); background: rgba(var(--p-accent-rgb), 0.22) !important; }
+
+img.emoji { transition: transform 0.22s var(--ease-spring); }
+img.emoji:hover { transform: scale(1.45) rotate(7deg); }
+
+[class*="markup_"] a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+[class*="markup_"] a:hover { background-size: 100% 1px; color: #fff; }
+
+[class*="blockquoteDivider"] { background: linear-gradient(var(--p-accent), var(--p-blue)) !important; border-radius: 4px; }
+
+/* ==========================================================
+   9. CHAT BOX: spinning candy border on focus
+   ========================================================== */
+[class*="channelTextArea"] { position: relative; border-radius: 18px; transition: box-shadow 0.35s ease; }
+[class*="channelTextArea"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--candy-conic);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  animation: spin-angle 9s linear infinite;
+}
+[class*="channelTextArea"]:focus-within::before { opacity: 1; }
+[class*="channelTextArea"]:focus-within { box-shadow: 0 0 28px rgba(var(--p-accent-rgb), 0.38); }
+
+/* ==========================================================
+   10. POPUPS, MENUS, MODALS, TOOLTIPS
+   ========================================================== */
+[class*="menu_"][role="menu"], [class*="contextMenu"] {
+  animation: pop-in 0.22s var(--ease-spring);
+  background: var(--p-bg-3) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.4);
+  border-radius: var(--p-radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--p-accent-rgb), 0.2);
+}
+[class*="item_"][role="menuitem"] { border-radius: 8px; transition: background 0.15s ease, transform 0.15s ease; }
+[class*="item_"][role="menuitem"]:hover { transform: translateX(3px); }
+
+[class*="tooltip_"] {
+  animation: pop-in 0.16s var(--ease-spring);
+  background: var(--p-bg-4) !important;
+  border: 1px solid rgba(var(--p-accent-rgb), 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+[class*="tooltipPointer"] { border-top-color: var(--p-bg-4) !important; }
+
+[class*="focusLock"] [class*="root_"] {
+  animation: modal-in 0.3s var(--ease-smooth);
+  background: var(--p-bg-3) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(var(--p-accent-rgb), 0.22);
+}
+[class*="backdrop_"] { backdrop-filter: blur(4px); }
+[class*="userPopout"], [class*="userProfileOuter"] {
+  animation: pop-in 0.25s var(--ease-spring);
+  border: 1px solid rgba(var(--p-accent-rgb), 0.45);
+  box-shadow: 0 0 36px rgba(var(--p-accent-rgb), 0.3);
+}
+@keyframes pop-in   { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================
+   11. BADGES, UNREAD, TYPING
+   ========================================================== */
+[class*="numberBadge"], [class*="lowerBadge"] { animation: badge-bounce 2s ease-in-out infinite; }
+@keyframes badge-bounce {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--p-accent-rgb), 0.7); }
+  50%      { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(var(--p-accent-rgb), 0); }
+}
+[class*="unreadMentionsBar"], [class*="newMessagesBar"] {
+  background: var(--candy) !important;
+  background-size: 300% 100% !important;
+  animation: candy-slide var(--candy-speed) linear infinite;
+}
+[class*="typing_"] { text-shadow: 0 0 10px rgba(var(--p-accent-rgb), 0.75); }
+
+/* ==========================================================
+   12. BUTTONS, INPUTS
+   ========================================================== */
+button[class*="colorBrand"], button[class*="lookFilled"][class*="colorBrand"] {
+  background: linear-gradient(135deg, var(--p-accent), var(--p-accent-2)) !important;
+  border-radius: 999px;
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease;
+}
+button[class*="colorBrand"]:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(var(--p-accent-rgb), 0.6);
+  filter: brightness(1.08);
+}
+button[class*="colorBrand"]:active { transform: scale(0.95); }
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(var(--p-accent-rgb), 0.55), 0 0 18px rgba(var(--p-accent-rgb), 0.28);
+}
+[class*="control_"][class*="checked"] { background-color: var(--p-accent) !important; }
+
+/* ==========================================================
+   13. SCROLLBARS, SELECTION, TITLES
+   ========================================================== */
+::selection { background: rgba(var(--p-accent-rgb), 0.6); color: #fff; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--p-accent), var(--p-blue));
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-clip: border-box; border: 0; }
+
+[class*="titleWrapper"] [class*="title_"], [class*="title_"] [class*="titleWrapper"] h1 {
+  background: linear-gradient(90deg, #fff, #ffb3d1, #fff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: candy-slide 10s linear infinite;
+}
+[class*="chat_"] > [class*="title_"], [class*="upperContainer"] {
+  border-bottom: 1px solid rgba(var(--p-accent-rgb), 0.3) !important;
+  box-shadow: 0 4px 24px rgba(var(--p-accent-rgb), 0.14);
+}
+
+/* ==========================================================
+   14. ACCESSIBILITY
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
